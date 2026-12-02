@@ -7,7 +7,6 @@ const palettes = {
   blue: 'Blue',
   ember: 'Ember',
   neutral: 'Neutral',
-  purple: 'Purple',
   dracula: 'Dracula',
 } as const
 
@@ -25,7 +24,8 @@ function isPalette(value: string): value is Palette {
 }
 
 function parseTheme(value: string | null | undefined): Theme | undefined {
-  const [mode = '', palette = 'green'] = value?.split('-') ?? []
+  const [mode = '', storedPalette = 'green'] = value?.split('-') ?? []
+  const palette = storedPalette === 'purple' ? 'green' : storedPalette
   if (isMode(mode) && isPalette(palette)) return { mode, palette }
 }
 

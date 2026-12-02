@@ -95,27 +95,6 @@
   --color-focus: var(--color-accent);
 }
 
-:root[data-theme='light'][data-palette='purple'] {
-  --color-page: #f5eff9;
-  --color-text: #2f203e;
-  --color-text-muted: #5b486d;
-  --color-accent: #693491;
-  --color-accent-surface: #ede2f6;
-  --color-border: #80668e;
-  --color-focus: var(--color-accent);
-}
-
-:root[data-theme='dark'][data-palette='purple'] {
-  --color-page: #1b1424;
-  --color-surface: #292034;
-  --color-text: #f7f0ff;
-  --color-text-muted: #d3bfdc;
-  --color-accent: #d9a9fb;
-  --color-accent-surface: #473251;
-  --color-border: #a58bb6;
-  --color-focus: var(--color-accent);
-}
-
 :root[data-theme='light'][data-palette='dracula'] {
   --color-page: #f2ecf6;
   --color-text: #282a36;
