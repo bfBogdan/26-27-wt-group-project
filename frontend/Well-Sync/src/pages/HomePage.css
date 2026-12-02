@@ -1,0 +1,50 @@
+@import '../styles/breakpoints.css';
+
+.today-page {
+  padding: 1rem;
+  text-align: start;
+}
+
+.today-page__header {
+  margin-block-end: 1rem;
+}
+
+.today-page__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.today-page__filter select {
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding-inline: 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.today-page__filter select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.today-page__filter-results:not(:empty) {
+  margin-block-end: 1rem;
+}
+
+@media (--tablet) {
+  .today-page {
+    padding: 1.5rem;
+  }
+}
+
+@media (--large-desktop) {
+  .today-page {
+    padding-inline: 3rem;
+  }
+}

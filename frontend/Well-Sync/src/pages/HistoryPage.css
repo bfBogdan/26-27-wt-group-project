@@ -1,0 +1,83 @@
+@import '../styles/breakpoints.css';
+
+.history-page {
+  padding: 1rem;
+  text-align: start;
+}
+
+.history-page__header {
+  margin-block-end: 1rem;
+}
+
+.history-page__header p {
+  color: var(--color-text-muted);
+}
+
+.history-page__controls,
+.history-page__error,
+.history-page__date-navigation,
+.history-page__day-buttons,
+.history-page__date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.history-page__controls {
+  justify-content: space-between;
+  margin-block-end: 1rem;
+}
+
+.history-page__date {
+  font-weight: 600;
+}
+
+.history-page__date input,
+.history-page__day-buttons button,
+.history-page__error button {
+  box-sizing: border-box;
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.history-page__date input:focus-visible,
+.history-page__day-buttons button:focus-visible,
+.history-page__error button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.history-page__day-buttons button[aria-disabled='true'] {
+  border-style: dashed;
+  background: var(--color-page);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.history-page__day-buttons button[aria-disabled='false']:hover {
+  background: var(--color-accent-surface);
+  color: var(--color-accent);
+}
+
+.history-page__summary {
+  font-weight: 600;
+}
+
+@media (--tablet) {
+  .history-page {
+    padding: 1.5rem;
+  }
+}
+
+@media (--large-desktop) {
+  .history-page {
+    padding-inline: 3rem;
+  }
+}

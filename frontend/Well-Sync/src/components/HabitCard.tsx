@@ -15,8 +15,8 @@ type HabitCardProps = {
   habit: Habit
   categoryName?: string
   showProgress?: boolean
-  onEdit?: (habit: Habit) => void
-  onDelete?: (habit: Habit) => void
+  onEdit?: (habit: Habit, trigger: HTMLButtonElement) => void
+  onDelete?: (habit: Habit, trigger: HTMLButtonElement) => void
 }
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -82,13 +82,13 @@ export default function HabitCard({
       {(onEdit || onDelete) && (
         <div className="habit-card__actions">
           {onEdit && (
-            <button type="button" onClick={() => onEdit(habit)}>
+            <button type="button" onClick={(event) => onEdit(habit, event.currentTarget)}>
               Edit <span className="sr-only">{habit.name}</span>
             </button>
           )}
 
           {onDelete && (
-            <button type="button" onClick={() => onDelete(habit)}>
+            <button type="button" onClick={(event) => onDelete(habit, event.currentTarget)}>
               Delete <span className="sr-only">{habit.name}</span>
             </button>
           )}

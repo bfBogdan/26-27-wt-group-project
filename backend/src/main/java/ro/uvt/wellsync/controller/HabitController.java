@@ -4,6 +4,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import ro.uvt.wellsync.dto.CategoryResponseDto;
 import ro.uvt.wellsync.dto.HabitDto;
 import ro.uvt.wellsync.dto.HabitLogDto;
 import ro.uvt.wellsync.dto.HabitLogResponseDto;
@@ -30,6 +31,11 @@ public class HabitController {
             @RequestParam(required = false) UUID userId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return habitService.getHabits(userId, date);
+    }
+
+    @GetMapping("/categories")
+    public List<CategoryResponseDto> getCategories(@RequestParam(required = false) UUID userId) {
+        return habitService.getCategories(userId);
     }
 
     // POST /api/v1/habits

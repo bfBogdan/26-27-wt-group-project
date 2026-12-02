@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import ro.uvt.wellsync.dto.CategoryResponseDto;
 import ro.uvt.wellsync.dto.HabitDto;
 import ro.uvt.wellsync.dto.HabitLogDto;
 import ro.uvt.wellsync.dto.HabitLogResponseDto;
@@ -36,6 +37,11 @@ public class HabitService {
         this.habitRepository = habitRepository;
         this.habitLogRepository = habitLogRepository;
         this.userRepository = userRepository;
+    }
+
+    public List<CategoryResponseDto> getCategories(UUID userId) {
+        requireUser(userId);
+        return habitRepository.findCategoriesByUserId(userId);
     }
 
     // Operation: Get all habits of a user for a specific day
@@ -111,9 +117,16 @@ public class HabitService {
             changed = true;
         }
 
-        if (dto.getCategoryId() != null) {
-            validateCategory(dto.getCategoryId(), userId);
-            habit.setCategoryId(dto.getCategoryId());
+        Integer categoryId = dto.getCategoryId();
+        if (dto.isClearCategory() && categoryId != null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Choose a category or clear it, but do not request both.");
+        }
+        if (categoryId != null) {
+            validateCategory(categoryId, userId);
+        }
+        if (dto.isClearCategory() || categoryId != null) {
+            habit.setCategoryId(categoryId);
             changed = true;
         }
 

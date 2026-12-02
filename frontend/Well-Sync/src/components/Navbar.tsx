@@ -81,8 +81,9 @@ export default function Navbar() {
 
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <NavLink to="/">Home</NavLink>
+      <NavLink to="/" end>Today</NavLink>
       <NavLink to="/habits">Habits</NavLink>
+      <NavLink to="/history">History</NavLink>
       <div className="navbar__theme-controls">
         <label className="navbar__theme">
           Mode
