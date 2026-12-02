@@ -140,6 +140,13 @@
   background: var(--color-accent-surface);
 }
 
+.habit-card__actions button[aria-disabled='true'] {
+  background: var(--color-page);
+  color: var(--color-text-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
 .habit-card__actions button:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;

@@ -1,17 +1,17 @@
-@import '../styles/themes.css';
+@import '../styles/breakpoints.css';
 
-:root[data-theme] {
-  --bg: var(--color-page);
-  --text: var(--color-text);
-  --text-h: var(--color-text);
-  --border: var(--color-border);
+@font-face {
+  font-family: 'WellSync Navigation Icons';
+  src: url('../assets/navigation-icons.woff2') format('woff2');
+  font-display: block;
 }
 
 .navbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  justify-content: space-around;
+  gap: 0.25rem;
   padding: 0.75rem 1rem;
   background: var(--color-surface);
   color: var(--color-text);
@@ -20,11 +20,22 @@
 
 .navbar a {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   min-block-size: 48px;
+  min-inline-size: 48px;
   padding-inline: 0.5rem;
   color: var(--color-accent);
   text-underline-offset: 0.2em;
+}
+
+.navbar__icon {
+  font-family: 'WellSync Navigation Icons';
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .navbar a[aria-current='page'] {
@@ -32,30 +43,19 @@
   text-decoration-thickness: 2px;
 }
 
-.navbar__theme-controls,
-.navbar__theme {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.navbar__theme-controls {
-  margin-inline-start: auto;
-  column-gap: 1rem;
-}
-
-.navbar__theme select {
-  min-block-size: 48px;
-  padding-inline: 0.625rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-}
-
-.navbar :is(a, select):focus-visible {
+.navbar a:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
+}
+
+@media (--tablet) {
+  .navbar {
+    justify-content: flex-start;
+    gap: 0.5rem 1rem;
+  }
+
+  .navbar a {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
 }

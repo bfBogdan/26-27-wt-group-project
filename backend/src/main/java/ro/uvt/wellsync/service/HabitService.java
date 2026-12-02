@@ -148,6 +148,20 @@ public class HabitService {
         habitRepository.delete(habit);
     }
 
+    @Transactional
+    public HabitResponseDto advanceToday(UUID userId, Integer habitId, LocalDate date, boolean complete) {
+        requireUser(userId);
+        if (!LocalDate.now().equals(date)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "The day has changed. Reload Today to log progress.");
+        }
+
+        Habit habit = habitRepository.lockByIdAndUserId(habitId, userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Habit not found: " + habitId));
+        int target = habit.getDailyTarget();
+        HabitLog log = habitLogRepository.advanceProgress(habitId, date, complete ? target : 1, target);
+        return HabitResponseDto.fromHabit(habit, date, log);
+    }
+
     // Operation: Check a habit for a day
     @Transactional
     public HabitLogResponseDto checkHabit(UUID userId, Integer habitId, HabitLogDto dto) {
@@ -197,7 +211,7 @@ public class HabitService {
     }
 
     // userId is required until we have sessions
-    private void requireUser(UUID userId) {
+    void requireUser(UUID userId) {
         if (userId == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Parameter 'userId' is required.");
         }

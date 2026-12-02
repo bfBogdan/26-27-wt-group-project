@@ -37,6 +37,18 @@
   margin-block-end: 1rem;
 }
 
+.today-page .habit-card__actions {
+  inline-size: 100%;
+  justify-content: flex-start;
+}
+
+.today-page__advance {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.625rem;
+}
+
 @media (--tablet) {
   .today-page {
     padding: 1.5rem;

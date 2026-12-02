@@ -32,7 +32,7 @@ public class HabitResponseDto {
     }
 
     public static HabitResponseDto fromHabit(Habit habit, LocalDate date, HabitLog log) {
-        int amount = log != null ? log.getCompletedAmount() : 0;
+        int amount = log != null ? Math.min(log.getCompletedAmount(), habit.getDailyTarget()) : 0;
         return new HabitResponseDto(habit.getId(), habit.getCategoryId(), habit.getName(), habit.getDailyTarget(),
                 habit.getCreatedAt(), date, amount >= habit.getDailyTarget(), amount);
     }

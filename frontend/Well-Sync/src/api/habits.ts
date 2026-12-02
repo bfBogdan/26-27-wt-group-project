@@ -32,7 +32,7 @@ export async function fetchHabitCategories(signal: AbortSignal): Promise<HabitCa
   return response.json()
 }
 
-async function checkMutationResponse(response: Response, action: string) {
+async function checkResponse(response: Response, fallback: string) {
   if (response.ok) return
 
   const body: unknown = await response.json().catch(() => null)
@@ -41,7 +41,7 @@ async function checkMutationResponse(response: Response, action: string) {
     throw new Error(body.message)
   }
 
-  throw new Error(`Could not ${action} the habit (HTTP ${response.status}).`)
+  throw new Error(`${fallback} (HTTP ${response.status}).`)
 }
 
 async function saveHabit(
@@ -56,7 +56,7 @@ async function saveHabit(
     signal,
   })
 
-  await checkMutationResponse(response, id === undefined ? 'add' : 'save')
+  await checkResponse(response, id === undefined ? 'Could not add the habit' : 'Could not save the habit')
   return response.json()
 }
 
@@ -72,5 +72,45 @@ export function updateHabit(id: number, input: Partial<HabitInput>, signal: Abor
 
 export async function deleteHabit(id: number, signal: AbortSignal) {
   const response = await fetch(habitUrl(id), { method: 'DELETE', signal })
-  await checkMutationResponse(response, 'delete')
+  await checkResponse(response, 'Could not delete the habit')
+}
+
+export async function advanceHabit(habit: Habit, complete: boolean, signal: AbortSignal): Promise<Habit> {
+  const query = new URLSearchParams({ userId, date: habit.date, complete: String(complete) })
+  const response = await fetch(`/api/v1/habits/${habit.id}/logs/today?${query}`, { method: 'POST', signal })
+  await checkResponse(response, 'Could not log progress')
+  return response.json()
+}
+
+export async function resetHabitProgress(habit: Habit, signal: AbortSignal): Promise<Habit> {
+  const query = new URLSearchParams({ userId })
+  const response = await fetch(`/api/v1/habits/${habit.id}/logs/${habit.date}?${query}`, {
+    method: 'DELETE',
+    signal,
+  })
+  await checkResponse(response, 'Could not reset progress')
+  return { ...habit, completedAmount: 0, completed: false }
+}
+
+export type HistoryImportReport = {
+  imported: number
+  skipped: number
+  invalid: number
+  issues: { line: number; message: string }[]
+}
+
+export async function exportHistory(signal: AbortSignal): Promise<Blob> {
+  const query = new URLSearchParams({ userId })
+  const response = await fetch(`/api/v1/export?${query}`, { signal })
+  await checkResponse(response, 'Could not export history')
+  return response.blob()
+}
+
+export async function importHistory(file: File, signal: AbortSignal): Promise<HistoryImportReport> {
+  const query = new URLSearchParams({ userId })
+  const body = new FormData()
+  body.set('file', file)
+  const response = await fetch(`/api/v1/import?${query}`, { method: 'POST', body, signal })
+  await checkResponse(response, 'Could not import history')
+  return response.json()
 }

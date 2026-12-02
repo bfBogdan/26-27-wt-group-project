@@ -16,6 +16,9 @@ public interface HabitRepository extends ListCrudRepository<Habit, Integer> {
 
     Optional<Habit> findByIdAndUserId(Integer id, UUID userId);
 
+    @Query("SELECT * FROM habit WHERE id = :id AND user_id = :userId FOR NO KEY UPDATE")
+    Optional<Habit> lockByIdAndUserId(@Param("id") Integer id, @Param("userId") UUID userId);
+
     boolean existsByUserIdAndNameIgnoreCase(UUID userId, String name);
 
     @Query("SELECT id, name FROM category WHERE user_id = :userId ORDER BY name, id")

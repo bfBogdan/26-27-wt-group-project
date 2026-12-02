@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import './HabitCard.css'
 
 export type Habit = {
@@ -14,6 +15,7 @@ export type Habit = {
 type HabitCardProps = {
   habit: Habit
   categoryName?: string
+  actions?: ReactNode
   showProgress?: boolean
   onEdit?: (habit: Habit, trigger: HTMLButtonElement) => void
   onDelete?: (habit: Habit, trigger: HTMLButtonElement) => void
@@ -26,6 +28,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-GB', {
 export default function HabitCard({
   habit,
   categoryName,
+  actions,
   showProgress = true,
   onEdit,
   onDelete,
@@ -79,8 +82,9 @@ export default function HabitCard({
         )}
       </dl>
 
-      {(onEdit || onDelete) && (
+      {(actions || onEdit || onDelete) && (
         <div className="habit-card__actions">
+          {actions}
           {onEdit && (
             <button type="button" onClick={(event) => onEdit(habit, event.currentTarget)}>
               Edit <span className="sr-only">{habit.name}</span>

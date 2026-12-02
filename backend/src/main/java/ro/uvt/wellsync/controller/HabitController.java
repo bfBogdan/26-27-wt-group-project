@@ -73,6 +73,15 @@ public class HabitController {
         return new ResponseEntity<>(habitService.checkHabit(userId, id, dto), HttpStatus.CREATED);
     }
 
+    @PostMapping("/{id}/logs/today")
+    public HabitResponseDto advanceToday(
+            @PathVariable Integer id,
+            @RequestParam(required = false) UUID userId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @RequestParam(defaultValue = "false") boolean complete) {
+        return habitService.advanceToday(userId, id, date, complete);
+    }
+
     // DELETE /api/v1/habits/{id}/logs/{date}
     @DeleteMapping("/{id}/logs/{date}")
     public ResponseEntity<Void> uncheckHabit(

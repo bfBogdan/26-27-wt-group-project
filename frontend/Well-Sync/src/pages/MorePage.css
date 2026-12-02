@@ -1,0 +1,112 @@
+@import '../styles/breakpoints.css';
+
+.more-page {
+  padding: 1rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.more-page__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block-end: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.more-page__panel h2,
+.more-page__panel ul {
+  margin: 0;
+}
+
+.more-page__panel h2 {
+  text-align: center;
+}
+
+.more-page__panel code {
+  display: inline;
+  background: var(--color-accent-surface);
+  color: var(--color-accent);
+}
+
+.more-page__transfer,
+.more-page__file,
+.more-page__csv-actions,
+.more-page__appearance,
+.more-page__appearance label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.more-page__transfer {
+  flex-direction: column;
+}
+
+.more-page__file,
+.more-page__csv-actions {
+  justify-content: center;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.more-page :is(button, select, input) {
+  box-sizing: border-box;
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.more-page input[type='file'] {
+  min-inline-size: 0;
+  inline-size: min(100%, 19rem);
+}
+
+.more-page button {
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more-page button:hover {
+  background: var(--color-accent-surface);
+}
+
+.more-page button[aria-disabled='true'] {
+  border-style: dashed;
+  background: var(--color-page);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.more-page summary {
+  min-block-size: 48px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.more-page :is(button, select, input, summary):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (--tablet) {
+  .more-page {
+    padding: 1.5rem;
+  }
+}
+
+@media (--large-desktop) {
+  .more-page {
+    padding-inline: 3rem;
+  }
+}
