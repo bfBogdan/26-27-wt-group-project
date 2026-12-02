@@ -7,4 +7,4 @@ export default function Navbar() {
       <NavLink to="/habits">Habits</NavLink>
     </nav>
   )
-}2
+}
