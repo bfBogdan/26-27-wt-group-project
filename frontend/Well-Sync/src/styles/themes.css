@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+
+  --color-page: #f4f3ee;
+  --color-surface: #fff;
+  --color-text: #1d2b30;
+  --color-text-muted: #46585e;
+  --color-accent: #17594b;
+  --color-accent-surface: #e7f2ee;
+  --color-border: #647770;
+  --color-focus: #17594b;
+  --radius-card: 0.875rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #111918;
+  --color-surface: #1b2624;
+  --color-text: #f1f5f4;
+  --color-text-muted: #b7c8c3;
+  --color-accent: #9ee0ca;
+  --color-accent-surface: #29433b;
+  --color-border: #829b93;
+  --color-focus: #9ee0ca;
+}
+
+:root[data-theme='light'][data-palette='blue'] {
+  --color-page: #edf2f8;
+  --color-text: #192b3e;
+  --color-text-muted: #43566c;
+  --color-accent: #204e86;
+  --color-accent-surface: #e2edf9;
+  --color-border: #64788e;
+  --color-focus: var(--color-accent);
+}
+
+:root[data-theme='dark'][data-palette='blue'] {
+  --color-page: #101923;
+  --color-surface: #192736;
+  --color-text: #edf4fc;
+  --color-text-muted: #b6c8de;
+  --color-accent: #a6ceff;
+  --color-accent-surface: #243f5c;
+  --color-border: #819ab5;
+  --color-focus: var(--color-accent);
+}
+
+:root[data-theme='light'][data-palette='ember'] {
+  --color-page: #f8f0eb;
+  --color-text: #33231f;
+  --color-text-muted: #674d44;
+  --color-accent: #8c371e;
+  --color-accent-surface: #f9e5db;
+  --color-border: #8c6b60;
+  --color-focus: var(--color-accent);
+}
+
+:root[data-theme='dark'][data-palette='ember'] {
+  --color-page: #1d1513;
+  --color-surface: #30221e;
+  --color-text: #fbf1ed;
+  --color-text-muted: #dbc1b6;
+  --color-accent: #ffba99;
+  --color-accent-surface: #533025;
+  --color-border: #ad8b7e;
+  --color-focus: var(--color-accent);
+}
+
+:root[data-theme='light'][data-palette='neutral'] {
+  --color-page: #f1f1f1;
+  --color-text: #242424;
+  --color-text-muted: #525252;
+  --color-accent: #343434;
+  --color-accent-surface: #e9e9e9;
+  --color-border: #737373;
+  --color-focus: var(--color-accent);
+}
+
+:root[data-theme='dark'][data-palette='neutral'] {
+  --color-page: #151515;
+  --color-surface: #242424;
+  --color-text: #f2f2f2;
+  --color-text-muted: #c4c4c4;
+  --color-accent: #dedede;
+  --color-accent-surface: #3a3a3a;
+  --color-border: #929292;
+  --color-focus: var(--color-accent);
+}

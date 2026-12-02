@@ -4,9 +4,12 @@ import './HabitsPage.css'
 
 const userId = '00000000-0000-4000-8000-000000000003'
 
+type HabitFilter = 'all' | 'complete' | 'incomplete'
+
 export default function HabitsPage() {
   const [habits, setHabits] = useState<Habit[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [filter, setFilter] = useState<HabitFilter>('all')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -40,12 +43,19 @@ export default function HabitsPage() {
     return () => controller.abort()
   }, [])
 
+  const visibleHabits = habits?.filter(
+    (habit) => filter === 'all' || habit.completed === (filter === 'complete'),
+  ) ?? []
+
   return (
     <main className="habits-page">
       <header className="habits-page__header">
         <h1>My Habits</h1>
         {habits && (
-          <p>{habits.length} {habits.length === 1 ? 'habit' : 'habits'}</p>
+          <p role="status">
+            {filter === 'all' && `${habits.length} ${habits.length === 1 ? 'habit' : 'habits'}`}
+            {filter !== 'all' && `Showing ${visibleHabits.length} of ${habits.length} habits`}
+          </p>
         )}
       </header>
 
@@ -54,8 +64,31 @@ export default function HabitsPage() {
       {habits?.length === 0 && <p>No habits yet.</p>}
 
       {habits && habits.length > 0 && (
+        <label className="habits-page__filter">
+          Daily completion
+          <select
+            value={filter}
+            onChange={(event) => {
+              const value = event.currentTarget.value
+              if (value === 'all' || value === 'complete' || value === 'incomplete') {
+                setFilter(value)
+              }
+            }}
+          >
+            <option value="all">All habits</option>
+            <option value="complete">Complete</option>
+            <option value="incomplete">Incomplete</option>
+          </select>
+        </label>
+      )}
+
+      {habits && habits.length > 0 && visibleHabits.length === 0 && (
+        <p>No habits match this filter.</p>
+      )}
+
+      {visibleHabits.length > 0 && (
         <ul className="habit-list">
-          {habits.map((habit) => (
+          {visibleHabits.map((habit) => (
             <li key={habit.id}>
               <HabitCard habit={habit} />
             </li>

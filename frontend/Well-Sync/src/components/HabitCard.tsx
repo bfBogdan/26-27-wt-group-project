@@ -1,3 +1,5 @@
+import './HabitCard.css'
+
 export type Habit = {
   id: number
   categoryId: number | null
@@ -24,7 +26,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-GB', {
 export default function HabitCard({
   habit,
   categoryName,
-  showProgress = false,
+  showProgress = true,
   onEdit,
   onDelete,
 }: HabitCardProps) {
@@ -54,12 +56,24 @@ export default function HabitCard({
         </div>
 
         {showProgress && (
-          <div>
+          <div className="habit-card__progress">
             <dt>Progress for <time dateTime={habit.date}>{habit.date}</time></dt>
             <dd>
-              {habit.completedAmount} / {habit.dailyTarget}
-              {' · '}
-              {habit.completed ? 'Complete' : 'Incomplete'}
+              <span>{habit.completedAmount} / {habit.dailyTarget}</span>
+              <span
+                className={habit.completed
+                  ? 'habit-card__status habit-card__status--complete'
+                  : 'habit-card__status'}
+              >
+                {habit.completed ? 'Complete' : 'Incomplete'}
+              </span>
+              <progress
+                className="habit-card__progress-bar"
+                aria-label={`Daily goal progress for ${habit.name}`}
+                aria-valuetext={`${habit.completedAmount} of ${habit.dailyTarget}`}
+                value={habit.completedAmount}
+                max={habit.dailyTarget}
+              />
             </dd>
           </div>
         )}

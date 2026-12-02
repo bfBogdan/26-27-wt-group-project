@@ -1,0 +1,61 @@
+@import '../styles/themes.css';
+
+:root[data-theme] {
+  --bg: var(--color-page);
+  --text: var(--color-text);
+  --text-h: var(--color-text);
+  --border: var(--color-border);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.navbar a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  padding-inline: 0.5rem;
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.navbar a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.navbar__theme-controls,
+.navbar__theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar__theme-controls {
+  margin-inline-start: auto;
+  column-gap: 1rem;
+}
+
+.navbar__theme select {
+  min-block-size: 48px;
+  padding-inline: 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.navbar :is(a, select):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
