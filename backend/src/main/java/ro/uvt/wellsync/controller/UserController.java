@@ -50,4 +50,11 @@ public class UserController {
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }
+
+    // DELETE /api/v1/users/{id}/history
+    @DeleteMapping("/{id}/history")
+    public ResponseEntity<Void> deleteHistory(@PathVariable UUID id) {
+        userService.deleteHistory(id);
+        return ResponseEntity.noContent().build();
+    }
 }

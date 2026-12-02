@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import ro.uvt.wellsync.dto.UserDto;
 import ro.uvt.wellsync.dto.UserResponseDto;
 import ro.uvt.wellsync.model.User;
+import ro.uvt.wellsync.repository.HabitLogRepository;
 import ro.uvt.wellsync.repository.UserRepository;
 
 import java.util.List;
@@ -19,10 +20,12 @@ public class UserService {
     private static final String EMAIL_REGEX = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
 
     private final UserRepository userRepository;
+    private final HabitLogRepository habitLogRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, HabitLogRepository habitLogRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.habitLogRepository = habitLogRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -116,5 +119,14 @@ public class UserService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + id);
         }
         userRepository.deleteById(id);
+    }
+
+    // Operation: Delete all check-in history of a specific user (keeps account, habits and categories)
+    @Transactional
+    public void deleteHistory(UUID id) {
+        if (!userRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + id);
+        }
+        habitLogRepository.deleteAllByUserId(id);
     }
 }
